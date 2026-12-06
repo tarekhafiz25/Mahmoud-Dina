@@ -813,6 +813,11 @@
         <div class="f-names" data-i18n="namesShort">محمود &amp; دينا</div>
         <div class="f-date">15 · 01 · 2027 — ALEXANDRIA</div>
       </footer>
+      <div class="afrahna-sig" dir="rtl" style="text-align:center;padding:20px 16px 26px;background:#f3ecdd;border-top:1px solid rgba(169,133,60,.35);font-family:'Tajawal',sans-serif;">
+        <p style="margin:0 0 6px;font-size:14px;color:#5c5546;">صُنعت عبر <span style="color:#a9853c;font-weight:700;">أفراحنا</span></p>
+        <p style="margin:0 0 8px;"><a href="https://tarekhafiz25.github.io/afrahna" target="_blank" rel="noopener" dir="ltr" style="color:#a9853c;font-weight:700;text-decoration:none;font-size:15px;letter-spacing:.4px;">tarekhafiz25.github.io/afrahna</a></p>
+        <p style="margin:0;font-size:13.5px;color:#5c5546;">عايز تعمل دعوتك؟ ادخل على اللينك أو كلمنا واتساب <a href="https://wa.me/201000783581" target="_blank" rel="noopener" dir="ltr" style="color:#a9853c;font-weight:700;text-decoration:none;">01000783581</a></p>
+      </div>
     </main>
 
     <script>
@@ -900,6 +905,8 @@
           waAttendNo: "لن أستطيع الحضور، وأدعو لهما من قلبي",
           waBless: "بارك الله لكما وبارك عليكما وجمع بينكما في خير",
           waPhotoLine: "أرفقت صورة حلوة مع التهنئة",
+          waMadeBy: "صُنعت هذه الدعوة عبر أفراحنا",
+          waCta: "لو عايز تعمل دعوتك زي دي، ابعتلنا على اللينك أو واتساب: 01000783581",
           timeline: [
             { t: "7:00 PM", n: "استقبال الضيوف", d: "أهلًا بكم، القاعة تفتح أبوابها" },
             { t: "7:30 PM", n: "بداية الحفل", d: "انطلاق أجواء ليلة العمر" },
@@ -992,6 +999,8 @@
           waAttendNo: "I cannot attend, but my prayers are with them",
           waBless: "Wishing you both a lifetime of love, laughter and happiness",
           waPhotoLine: "I've attached a lovely photo with my wishes",
+          waMadeBy: "Made with Afrahna",
+          waCta: "Want your own invitation like this? Message us via the link or WhatsApp: 01000783581",
           timeline: [
             { t: "7:00 PM", n: "Guest Reception", d: "Welcome — the hall opens its doors" },
             { t: "7:30 PM", n: "Celebration Begins", d: "The night of a lifetime starts" },
@@ -1458,6 +1467,10 @@
           "💬 " + msg + "\n\n" +
           "🌹 " + dict.waBless + " 🌹";
         if (photoFile) full += "\n📸 " + dict.waPhotoLine;
+        full += "\n\n✨🌸✨🌸✨\n" +
+          dict.waMadeBy + "\n" +
+          dict.waCta + "\n" +
+          "https://tarekhafiz25.github.io/afrahna";
         lastFullMsg = full;
         /* The guest reviews the exact WhatsApp text — emojis and all —
            in the preview before anything is sent */
