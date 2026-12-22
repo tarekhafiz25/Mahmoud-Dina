@@ -442,7 +442,7 @@
         .reveal{opacity:1; transform:none}
       }
     </style>
-  </head>
+  <style id="afrahna-gold-buttons">button,.btn,input[type="button"],input[type="submit"],a.btn,[role="button"]{border:2px solid #C9A227!important;box-sizing:border-box}button:focus-visible,.btn:focus-visible{outline:3px solid #8A6D1F!important;outline-offset:2px}.md-sec input[type=text],.md-sec input[type=number],.md-sec input[type=file]{width:100%;font-size:16px;padding:12px;border:1px solid #C9A227;border-radius:10px;margin:6px 0 14px;box-sizing:border-box}.md-sec label{font-weight:700}</style></head>
   <body class="locked">
 
     <!-- Language toggle -->
@@ -662,7 +662,8 @@
       </section>
 
       <!-- Footer -->
-      <footer id="finaleSection">
+      <section class="reveal md-sec" id="rsvpSec"><h2 class="sec-title">تأكيد الحضور</h2><p>أكّد حضورك وعدد مرافقينك عشان نجهز لاستقبالك.</p><label>اسمك</label><input type="text" id="rsvpName" maxlength="80"><label><input type="radio" name="rsvpAttend" value="yes" checked> سأحضر بإذن الله</label> <label><input type="radio" name="rsvpAttend" value="no"> أعتذر عن الحضور</label><label>عدد المرافقين</label><input type="number" id="rsvpCompanions" min="0" max="20" value="0"><div style="text-align:center"><button class="btn btn-gold" id="rsvpSubmitBtn" type="button">تأكيد الحضور</button></div><p id="rsvpErr" style="color:#B01E28;font-weight:700"></p><p id="rsvpDone"></p></section>
+<section class="reveal md-sec" id="guestPhotosSec"><h2 class="sec-title">ألبوم صور الضيوف</h2><p>صوّرت صور حلوة في الفرح؟ ارفعها هنا وهتوصل للعريس في ألبومه الخاص — الصور مش بتتنشر لأي حد.</p><label>اسمك (اختياري)</label><input type="text" id="gpName" maxlength="80"><label>الصور (حتى 20 صورة في المرة)</label><input type="file" id="gpFiles" accept="image/jpeg,image/png,image/webp" multiple><div style="text-align:center"><button class="btn btn-gold" id="gpUploadBtn" type="button">رفع الصور للعريس</button></div><p id="gpErr" style="color:#B01E28;font-weight:700"></p><p id="gpDone"></p><p>الرفع بيقفل بعد الفرح بأسبوع — آخر يوم 22/1/2027.</p></section><footer id="finaleSection">
         <div class="ornament" aria-hidden="true"><span>✦</span></div>
         <p class="f-thanks" data-i18n="fThanks">نتشرف بحضوركم ومشاركتكم فرحتنا</p>
         <p class="f-line" data-i18n="fLine">وجودكم معنا في هذه الليلة هو أجمل هدية. بانتظاركم لنحتفل معًا ببداية حكايتنا.</p>
@@ -1465,5 +1466,10 @@
       renderTimeline();
       tickCountdown();
     </script>
-  </body>
+  <script src="https://tarekhafiz25.github.io/afrahna/assets/guest-photos.js"></script><script>
+(function(){var slug="mahmoud-dina-groom",album="mahmoud-dina";
+var rb=document.getElementById('rsvpSubmitBtn');rb.onclick=async function(){var name=document.getElementById('rsvpName').value.trim(),att=document.querySelector('input[name=rsvpAttend]:checked').value==='yes',comp=Math.max(0,Math.min(20,parseInt(document.getElementById('rsvpCompanions').value)||0)),err=document.getElementById('rsvpErr'),done=document.getElementById('rsvpDone');err.textContent='';done.textContent='';if(name.length<2){err.textContent='اكتب اسمك الأول.';return;}rb.disabled=true;try{await window.AfrahnaGuestPhotos.submitRsvp(slug,name,att,comp);done.textContent='وصل تأكيدك ✓ تقدر تعدّله من نفس الجهاز.';}catch(e){err.textContent='تعذّر إرسال التأكيد — جرّب تاني.';}rb.disabled=false;};
+var gb=document.getElementById('gpUploadBtn');gb.onclick=async function(){var files=Array.from(document.getElementById('gpFiles').files||[]),err=document.getElementById('gpErr'),done=document.getElementById('gpDone');err.textContent='';done.textContent='';if(!files.length){err.textContent='اختار صورة واحدة على الأقل.';return;}if(files.length>20){err.textContent='ارفع 20 صورة كحد أقصى في المرة.';return;}gb.disabled=true;var ok=0;for(var i=0;i<files.length;i++){done.textContent='جارٍ رفع الصورة '+(i+1)+'/'+files.length+'…';try{await window.AfrahnaGuestPhotos.uploadPhoto(album,files[i],document.getElementById('gpName').value.trim(),'');ok++;}catch(e){err.textContent=e.message;}}done.textContent=ok?'وصلت '+ok+' صورة للعريس ✓ شكرًا لمشاركتك فرحته.':'';gb.disabled=false;};
+})();
+</script></body>
 </html>
